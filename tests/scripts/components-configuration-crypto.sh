@@ -47,7 +47,9 @@ component_test_crypto_with_static_key_slots() {
     scripts/config.py unset MBEDTLS_PSA_KEY_STORE_DYNAMIC
 
     msg "test: crypto full + MBEDTLS_PSA_STATIC_KEY_SLOTS"
-    $MAKE_COMMAND CFLAGS="$ASAN_CFLAGS" LDFLAGS="$ASAN_CFLAGS" test
+    CC=gcc cmake -D CMAKE_BUILD_TYPE:String=Asan .
+    make
+    make test
 }
 
 # check_renamed_symbols HEADER LIB
