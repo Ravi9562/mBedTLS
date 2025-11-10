@@ -1436,7 +1436,7 @@ component_test_psa_crypto_config_reference_rsa_crypto () {
 
     # Build
     # -----
-    cmake -D CMAKE_BUILD_TYPE:String=Release .
+    CC=$ASAN_CC cmake -D CMAKE_BUILD_TYPE:String=Release .
     cmake --build .
 
     # Run the tests
@@ -1472,10 +1472,11 @@ component_test_new_psa_want_key_pair_symbol () {
     scripts/config.py unset PSA_WANT_KEY_TYPE_RSA_KEY_PAIR_EXPORT
     scripts/config.py unset PSA_WANT_KEY_TYPE_RSA_KEY_PAIR_GENERATE
 
-test_psa_crypto_config_reference_rsa_crypto
+    CC=$ASAN_CC cmake -D CMAKE_BUILD_TYPE:String=Release .
+    cmake --build .
 
     msg "Test: crypto config - PSA_WANT_KEY_TYPE_RSA_KEY_PAIR_BASIC"
-    $MAKE_COMMAND test
+    make test
 
     # Parse only 1 relevant line from the outcome file, i.e. a test which is
     # performing RSA signature.
