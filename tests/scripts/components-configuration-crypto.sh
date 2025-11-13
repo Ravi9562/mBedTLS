@@ -69,8 +69,9 @@ component_build_psa_crypto_spm () {
     # We can only compile, not link, since our test and sample programs
     # aren't equipped for the modified names used when MBEDTLS_PSA_CRYPTO_SPM
     # is active.
-    $MAKE_COMMAND CC=gcc CFLAGS='-Werror -Wall -Wextra -I../framework/tests/include/spe' lib
 
+    CFLAGS="-I$PWD/framework/tests/include/spe"  LDFLAGS="$ASAN_CFLAGS" cmake -D CMAKE_BUILD_TYPE:String=Release .
+    cmake --build . --target lib
     # Check that if a symbol is renamed by crypto_spe.h, the non-renamed
     # version is not present.
     echo "Checking for renamed symbols in the library"
